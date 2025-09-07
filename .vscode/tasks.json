@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "docker-compose up",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": ["up", "--build"],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "docker-compose down",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": ["down"],
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

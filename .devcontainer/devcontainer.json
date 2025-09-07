@@ -1,0 +1,25 @@
+{
+  "name": "Node.js & Docker",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "api",
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "hbenl.vscode-mocha-test-adapter",
+        "ryanluker.vscode-coverage-gutters",
+        "ms-vscode.live-server",
+        "hbenl.vscode-test-explorer",
+        "hbenl.vscode-mocha-test-adapter",
+        "formulahendry.vscode-test-explorer"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 9229],
+  "postCreateCommand": "npm install"
+}

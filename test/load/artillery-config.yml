@@ -1,0 +1,35 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 3
+      arrivalRate: 10
+  variables:
+    companyId:
+      - 1
+      - 2
+  processor: "./artillery-processor.cjs"
+  defaults:
+    headers:
+      Accept: "application/json"
+
+scenarios:
+
+  - name: "Test valid company IDs"
+    weight: 90
+    flow:
+      - get:
+          url: "/v1/companies/{{ companyId }}"
+          expect:
+            - statusCode: [200]
+            - hasHeader: "content-type"
+          afterResponse: "afterResponse"
+      - function: "checkId"
+
+  - name: "Test not present IDs"
+    weight: 10
+    flow:
+      - get:
+          url: "/v1/companies/404"
+          expect:
+            - statusCode: [404]
+            - hasHeader: "content-type"
